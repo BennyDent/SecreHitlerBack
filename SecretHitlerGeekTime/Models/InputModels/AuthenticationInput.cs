@@ -4,10 +4,10 @@ using System.Text;
 
 namespace SecretHitlerGeekTime.Models.InputModels
 {
-    internal class SeriesInput
+    public class AuthenticationInput
     {
 
-        public DateTime date { get; set; }
-        
+        public string login {  get; set; }
+        public string password { get; set; }
     }
 }

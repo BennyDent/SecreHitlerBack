@@ -4,7 +4,7 @@ using System.Text;
 
 namespace SecretHitlerGeekTime.Models.InputModels
 {
-    internal class InputModel
+    public class InputModel
     {
         public string Name {get; set;}
     }

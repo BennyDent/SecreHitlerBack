@@ -1,4 +1,5 @@
 ﻿using SecretHitlerGeekTime.Models;
+using SecretHitlerGeekTime.Models.Interfaces;
 using SecretHitlerGeekTime.Models.InputModels;
 using SecretHitlerGeekTime.Models.JoinTables;
 using SecretHitlerGeekTime.Models.WinLoss;
@@ -6,15 +7,18 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 namespace SecretHitlerGeekTime.Models
 {
-    public class Game
+    public class Game:MainInterface
     {
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int auto_increment_index { get; set; }
+
+        public string Name { get; set; }
+       
         public bool is_liberal {  get; set; }
         [Key]
         public Guid Id { get; set; }
         public DateTime date { get; set; }
         public int  game_index {  get; set; }  
+
+       
         public ICollection<PlayerGame> players { get; set; }
 
         public Game() {
@@ -22,7 +26,8 @@ namespace SecretHitlerGeekTime.Models
             players = new List<PlayerGame>();
         }
 
-        public Game( DateTime Date, bool won, int Game_index ) {
+        public Game( DateTime Date, bool won, int Game_index, string name ) {
+            Name = name;
             game_index = Game_index;
             date = Date;
             is_liberal = won;

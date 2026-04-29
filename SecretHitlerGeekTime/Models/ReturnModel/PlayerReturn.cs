@@ -1,10 +1,11 @@
-﻿using System;
+﻿using SecretHitlerGeekTime.Models.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace SecretHitlerGeekTime.Models.ReturnModel
 {
-    internal class PlayerReturn
+    internal class PlayerReturn:MainInterface
     {
 
         public string Name { get; set; }

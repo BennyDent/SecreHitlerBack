@@ -8,8 +8,10 @@ namespace SecretHitlerGeekTime.Models.JoinTables
         public Guid Id { get; set; }
 
 
+
        
-        
+
+
 
 
         public Game Game { get; set; }
@@ -18,9 +20,18 @@ namespace SecretHitlerGeekTime.Models.JoinTables
         public string PlayerName { get; set; }
         public PlayerRole role { get; set; }
         public  bool  is_won { get; set; }
+        public AliancePlayer? aliance { get; set; }
+        public Guid? aliance_id { get; set; } 
+       
+   
+        
+        public PlayerGame() { }
+
+       
 
         public PlayerGame(Game game, Player player, int player_role, bool Is_won)
         {
+            
             Game = game;
             Player = player;
             GameId = game.Id;
